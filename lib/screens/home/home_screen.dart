@@ -19,12 +19,12 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[100],
+      backgroundColor: Colors.grey[300],
       // appBar: AppBar(),
       // bottomNavBar
       bottomNavigationBar: ClipRRect(
         borderRadius: const BorderRadius.vertical(
-          top: Radius.circular(30),
+          top: Radius.circular(20),
         ),
         child: BottomNavigationBar(
             onTap: (value) {
