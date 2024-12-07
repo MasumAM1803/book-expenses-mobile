@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:book_expenses/screens/expenses/add_screen.dart';
 import 'package:book_expenses/screens/home/main_screen.dart';
+import 'package:book_expenses/screens/stats/stats_screen.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -85,7 +86,7 @@ class _HomeScreenState extends State<HomeScreen> {
           child: const Icon(CupertinoIcons.add),
         ),
       ),
-      body: MainScreen(),
+      body: index == 0 ? MainScreen() : StatsScreen(),
     );
   }
 }

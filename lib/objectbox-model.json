@@ -1,0 +1,80 @@
+{
+  "_note1": "KEEP THIS FILE! Check it into a version control system (VCS) like git.",
+  "_note2": "ObjectBox manages crucial IDs for your object model. See docs for details.",
+  "_note3": "If you have VCS merge conflicts, you must resolve them according to ObjectBox docs.",
+  "entities": [
+    {
+      "id": "1:8578574300864812254",
+      "lastPropertyId": "12:6895219250476085144",
+      "name": "DashboardVO",
+      "properties": [
+        {
+          "id": "1:4204449402757755641",
+          "name": "idx",
+          "type": 6,
+          "flags": 1
+        },
+        {
+          "id": "2:5618515371138572397",
+          "name": "id",
+          "type": 6
+        },
+        {
+          "id": "5:3605267533777669604",
+          "name": "monthId",
+          "type": 6
+        },
+        {
+          "id": "6:6358864578749053240",
+          "name": "monthName",
+          "type": 9
+        },
+        {
+          "id": "7:6265988451747159071",
+          "name": "passiveIncome",
+          "type": 8
+        },
+        {
+          "id": "8:4587535168852719219",
+          "name": "extraIncome",
+          "type": 8
+        },
+        {
+          "id": "9:6242398053033880727",
+          "name": "totalOutcome",
+          "type": 8
+        },
+        {
+          "id": "10:8496027442290535716",
+          "name": "statusOutcome",
+          "type": 1
+        },
+        {
+          "id": "11:7507075577836810255",
+          "name": "saving",
+          "type": 8
+        },
+        {
+          "id": "12:6895219250476085144",
+          "name": "banking",
+          "type": 8
+        }
+      ],
+      "relations": []
+    }
+  ],
+  "lastEntityId": "1:8578574300864812254",
+  "lastIndexId": "0:0",
+  "lastRelationId": "0:0",
+  "lastSequenceId": "0:0",
+  "modelVersion": 5,
+  "modelVersionParserMinimum": 5,
+  "retiredEntityUids": [],
+  "retiredIndexUids": [],
+  "retiredPropertyUids": [
+    6735622671149677862,
+    8726098440243054352
+  ],
+  "retiredRelationUids": [],
+  "version": 1
+}
