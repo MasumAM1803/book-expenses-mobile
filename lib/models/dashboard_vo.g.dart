@@ -8,27 +8,19 @@ part of 'dashboard_vo.dart';
 
 DashboardVO _$DashboardVOFromJson(Map<String, dynamic> json) => DashboardVO(
       idx: (json['idx'] as num?)?.toInt() ?? 0,
-      id: (json['id'] as num).toInt(),
-      monthId: (json['monthId'] as num).toInt(),
-      monthName: json['monthName'] as String,
-      passiveIncome: (json['passiveIncome'] as num).toDouble(),
-      extraIncome: (json['extraIncome'] as num).toDouble(),
-      totalOutcome: (json['totalOutcome'] as num).toDouble(),
-      statusOutcome: json['statusOutcome'] as bool,
-      saving: (json['saving'] as num).toDouble(),
-      banking: (json['banking'] as num).toDouble(),
+      bookId: (json['bookId'] as num).toInt(),
+      year: (json['year'] as num).toInt(),
+      totalBalanceOfYear: (json['totalBalanceOfYear'] as num).toDouble(),
+      totalIncomeOfYear: (json['totalIncomeOfYear'] as num).toDouble(),
+      totalExpenseOfYear: (json['totalExpenseOfYear'] as num).toDouble(),
     );
 
 Map<String, dynamic> _$DashboardVOToJson(DashboardVO instance) =>
     <String, dynamic>{
       'idx': instance.idx,
-      'id': instance.id,
-      'monthId': instance.monthId,
-      'monthName': instance.monthName,
-      'passiveIncome': instance.passiveIncome,
-      'extraIncome': instance.extraIncome,
-      'totalOutcome': instance.totalOutcome,
-      'statusOutcome': instance.statusOutcome,
-      'saving': instance.saving,
-      'banking': instance.banking,
+      'year': instance.year,
+      'bookId': instance.bookId,
+      'totalBalanceOfYear': instance.totalBalanceOfYear,
+      'totalIncomeOfYear': instance.totalIncomeOfYear,
+      'totalExpenseOfYear': instance.totalExpenseOfYear,
     };

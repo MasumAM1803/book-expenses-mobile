@@ -1,3 +1,4 @@
+import 'package:book_expenses/models/book_expenses_vo.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:objectbox/objectbox.dart';
 
@@ -8,36 +9,27 @@ part 'dashboard_vo.g.dart';
 class DashboardVO {
   @Id()
   int idx = 0;
-  @JsonKey(name: 'id')
-  int id;
-  @JsonKey(name: 'monthId')
-  int monthId;
-  @JsonKey(name: 'monthName')
-  String monthName;
-  @JsonKey(name: 'passiveIncome')
-  double passiveIncome;
-  @JsonKey(name: 'extraIncome')
-  double extraIncome;
-  @JsonKey(name: 'totalOutcome')
-  double totalOutcome;
-  @JsonKey(name: 'statusOutcome')
-  bool statusOutcome;  // true: save | false: over
-  @JsonKey(name: 'saving')
-  double saving; // money in wallet
-  @JsonKey(name: 'banking')
-  double banking; // money in banking
+  @JsonKey(name: 'year')
+  int year;
+  @JsonKey(name: 'bookId')
+  int bookId;
+  @JsonKey(name: 'totalBalanceOfYear')
+  double totalBalanceOfYear;
+  @JsonKey(name: 'totalIncomeOfYear')
+  double totalIncomeOfYear;
+  @JsonKey(name: 'totalExpenseOfYear')
+  double totalExpenseOfYear;
+
+  @Backlink('DashboardVO')
+  final bookExpensesVOList = ToMany<BookExpensesVO>();
 
   DashboardVO({
     this.idx = 0,
-    required this.id,
-    required this.monthId,
-    required this.monthName,
-    required this.passiveIncome,
-    required this.extraIncome,
-    required this.totalOutcome,
-    required this.statusOutcome,
-    required this.saving,
-    required this.banking,
+    required this.bookId,
+    required this.year,
+    required this.totalBalanceOfYear,
+    required this.totalIncomeOfYear,
+    required this.totalExpenseOfYear,
   });
 
   factory DashboardVO.fromJson(Map<String, dynamic> json) => _$DashboardVOFromJson(json);

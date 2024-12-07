@@ -15,7 +15,12 @@ import 'package:objectbox/internal.dart'
 import 'package:objectbox/objectbox.dart' as obx;
 import 'package:objectbox_flutter_libs/objectbox_flutter_libs.dart';
 
+import 'models/book_expenses_vo.dart';
+import 'models/category_vo.dart';
+import 'models/dashboard_transaction_vo.dart';
 import 'models/dashboard_vo.dart';
+import 'models/expenses_item_vo.dart';
+import 'models/item_vo.dart';
 
 export 'package:objectbox/objectbox.dart'; // so that callers only have to import this file
 
@@ -23,7 +28,7 @@ final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
       id: const obx_int.IdUid(1, 8578574300864812254),
       name: 'DashboardVO',
-      lastPropertyId: const obx_int.IdUid(12, 6895219250476085144),
+      lastPropertyId: const obx_int.IdUid(17, 5303571699423198614),
       flags: 0,
       properties: <obx_int.ModelProperty>[
         obx_int.ModelProperty(
@@ -32,49 +37,325 @@ final _entities = <obx_int.ModelEntity>[
             type: 6,
             flags: 1),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(2, 5618515371138572397),
+            id: const obx_int.IdUid(13, 6063814523386908717),
+            name: 'year',
+            type: 6,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(14, 7354884252244147996),
+            name: 'bookId',
+            type: 6,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(15, 8033892211302419990),
+            name: 'totalBalanceOfYear',
+            type: 8,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(16, 5214403281118264137),
+            name: 'totalIncomeOfYear',
+            type: 8,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(17, 5303571699423198614),
+            name: 'totalExpenseOfYear',
+            type: 8,
+            flags: 0)
+      ],
+      relations: <obx_int.ModelRelation>[],
+      backlinks: <obx_int.ModelBacklink>[
+        obx_int.ModelBacklink(
+            name: 'bookExpensesVOList',
+            srcEntity: 'BookExpensesVO',
+            srcField: 'DashboardVO')
+      ]),
+  obx_int.ModelEntity(
+      id: const obx_int.IdUid(2, 2297903674995928252),
+      name: 'BookExpensesVO',
+      lastPropertyId: const obx_int.IdUid(14, 7846988058088280571),
+      flags: 0,
+      properties: <obx_int.ModelProperty>[
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(1, 6204730800799552660),
+            name: 'idx',
+            type: 6,
+            flags: 1),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(2, 5654397253934513166),
             name: 'id',
             type: 6,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(5, 3605267533777669604),
+            id: const obx_int.IdUid(3, 8894546039735300996),
             name: 'monthId',
             type: 6,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(6, 6358864578749053240),
+            id: const obx_int.IdUid(4, 5491838628015551247),
             name: 'monthName',
             type: 9,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(7, 6265988451747159071),
-            name: 'passiveIncome',
-            type: 8,
-            flags: 0),
-        obx_int.ModelProperty(
-            id: const obx_int.IdUid(8, 4587535168852719219),
-            name: 'extraIncome',
-            type: 8,
-            flags: 0),
-        obx_int.ModelProperty(
-            id: const obx_int.IdUid(9, 6242398053033880727),
+            id: const obx_int.IdUid(7, 3875915118394712747),
             name: 'totalOutcome',
             type: 8,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(10, 8496027442290535716),
+            id: const obx_int.IdUid(8, 1339531216702714317),
             name: 'statusOutcome',
             type: 1,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(11, 7507075577836810255),
+            id: const obx_int.IdUid(11, 1099053539643618663),
+            name: 'dashboardVOId',
+            type: 11,
+            flags: 520,
+            indexId: const obx_int.IdUid(1, 7987031982845190078),
+            relationTarget: 'DashboardVO'),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(12, 7632590669835578919),
+            name: 'categoryId',
+            type: 6,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(13, 5424556178610145596),
+            name: 'categoryName',
+            type: 6,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(14, 7846988058088280571),
+            name: 'diffOutcome',
+            type: 8,
+            flags: 0)
+      ],
+      relations: <obx_int.ModelRelation>[],
+      backlinks: <obx_int.ModelBacklink>[]),
+  obx_int.ModelEntity(
+      id: const obx_int.IdUid(3, 4093078603495541937),
+      name: 'CategoryVO',
+      lastPropertyId: const obx_int.IdUid(3, 5290479295906681054),
+      flags: 0,
+      properties: <obx_int.ModelProperty>[
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(1, 7548603305081103123),
+            name: 'idx',
+            type: 6,
+            flags: 1),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(2, 2642474581684068116),
+            name: 'id',
+            type: 6,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(3, 5290479295906681054),
+            name: 'categoryName',
+            type: 6,
+            flags: 0)
+      ],
+      relations: <obx_int.ModelRelation>[],
+      backlinks: <obx_int.ModelBacklink>[]),
+  obx_int.ModelEntity(
+      id: const obx_int.IdUid(4, 6277937818583526853),
+      name: 'DashboardTransactionVO',
+      lastPropertyId: const obx_int.IdUid(11, 1008686741090162383),
+      flags: 0,
+      properties: <obx_int.ModelProperty>[
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(1, 736868285854362363),
+            name: 'idx',
+            type: 6,
+            flags: 1),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(2, 1928970112461233819),
+            name: 'id',
+            type: 6,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(3, 1025983375085893304),
+            name: 'monthId',
+            type: 6,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(4, 7439798576349045596),
+            name: 'monthName',
+            type: 9,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(5, 1672678760688341855),
+            name: 'passiveIncome',
+            type: 8,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(6, 7606687939096573064),
+            name: 'extraIncome',
+            type: 8,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(7, 4092679014841118348),
+            name: 'totalOutcome',
+            type: 8,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(8, 2866583959231186738),
+            name: 'statusOutcome',
+            type: 1,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(9, 2352479543843311230),
             name: 'saving',
             type: 8,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(12, 6895219250476085144),
+            id: const obx_int.IdUid(10, 7481813821197907196),
             name: 'banking',
             type: 8,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(11, 1008686741090162383),
+            name: 'dashboardVOId',
+            type: 11,
+            flags: 520,
+            indexId: const obx_int.IdUid(2, 1106455336442495601),
+            relationTarget: 'DashboardVO')
+      ],
+      relations: <obx_int.ModelRelation>[],
+      backlinks: <obx_int.ModelBacklink>[]),
+  obx_int.ModelEntity(
+      id: const obx_int.IdUid(5, 4034479570561052984),
+      name: 'ExpensesItemVO',
+      lastPropertyId: const obx_int.IdUid(17, 3637715926827115957),
+      flags: 0,
+      properties: <obx_int.ModelProperty>[
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(1, 5009045049778605266),
+            name: 'idx',
+            type: 6,
+            flags: 1),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(2, 3892678758951689371),
+            name: 'id',
+            type: 6,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(3, 1133721020791295970),
+            name: 'itemName',
+            type: 9,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(4, 2259277158872844006),
+            name: 'qty',
+            type: 6,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(5, 4011820682050388618),
+            name: 'price',
+            type: 6,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(6, 397850538478406452),
+            name: 'categoryId',
+            type: 6,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(7, 420325907005252232),
+            name: 'categoryName',
+            type: 9,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(8, 6172378465463451168),
+            name: 'monthId',
+            type: 6,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(9, 931070487630373497),
+            name: 'monthName',
+            type: 9,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(13, 8304125922511596184),
+            name: 'bookExpensesVOId',
+            type: 11,
+            flags: 520,
+            indexId: const obx_int.IdUid(3, 7715035025844039232),
+            relationTarget: 'ExpensesItemVO'),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(14, 6824680915002021548),
+            name: 'dateOutcome',
+            type: 10,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(15, 243538155193509302),
+            name: 'amount',
+            type: 6,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(16, 2033961111972980942),
+            name: 'isDone',
+            type: 1,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(17, 3637715926827115957),
+            name: 'isDebt',
+            type: 1,
+            flags: 0)
+      ],
+      relations: <obx_int.ModelRelation>[],
+      backlinks: <obx_int.ModelBacklink>[]),
+  obx_int.ModelEntity(
+      id: const obx_int.IdUid(6, 6423808979495772366),
+      name: 'ItemVO',
+      lastPropertyId: const obx_int.IdUid(10, 7916624494417204430),
+      flags: 0,
+      properties: <obx_int.ModelProperty>[
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(1, 3474564300259440581),
+            name: 'idx',
+            type: 6,
+            flags: 1),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(2, 69223797084297637),
+            name: 'id',
+            type: 6,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(3, 6082074879644961661),
+            name: 'itemName',
+            type: 9,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(4, 8838016456816313990),
+            name: 'price',
+            type: 6,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(5, 2279053665945351272),
+            name: 'isPrimary',
+            type: 1,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(6, 4161176238219418353),
+            name: 'isWeek1',
+            type: 1,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(7, 7890761598170345639),
+            name: 'isWeek2',
+            type: 1,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(8, 8422153118732726450),
+            name: 'isWeek3',
+            type: 1,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(9, 6711169210949066606),
+            name: 'isWeek4',
+            type: 1,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(10, 7916624494417204430),
+            name: 'isWeek5',
+            type: 1,
             flags: 0)
       ],
       relations: <obx_int.ModelRelation>[],
@@ -116,13 +397,32 @@ Future<obx.Store> openStore(
 obx_int.ModelDefinition getObjectBoxModel() {
   final model = obx_int.ModelInfo(
       entities: _entities,
-      lastEntityId: const obx_int.IdUid(1, 8578574300864812254),
-      lastIndexId: const obx_int.IdUid(0, 0),
+      lastEntityId: const obx_int.IdUid(6, 6423808979495772366),
+      lastIndexId: const obx_int.IdUid(3, 7715035025844039232),
       lastRelationId: const obx_int.IdUid(0, 0),
       lastSequenceId: const obx_int.IdUid(0, 0),
       retiredEntityUids: const [],
       retiredIndexUids: const [],
-      retiredPropertyUids: const [6735622671149677862, 8726098440243054352],
+      retiredPropertyUids: const [
+        6735622671149677862,
+        8726098440243054352,
+        5618515371138572397,
+        3605267533777669604,
+        6358864578749053240,
+        6265988451747159071,
+        4587535168852719219,
+        6242398053033880727,
+        8496027442290535716,
+        7507075577836810255,
+        6895219250476085144,
+        6565697201241768671,
+        3351176193291655832,
+        5270029382338767314,
+        521519541274979064,
+        5313410111524442543,
+        4968222498853639754,
+        5586024790488812950
+      ],
       retiredRelationUids: const [],
       modelVersion: 5,
       modelVersionParserMinimum: 5,
@@ -132,24 +432,167 @@ obx_int.ModelDefinition getObjectBoxModel() {
     DashboardVO: obx_int.EntityDefinition<DashboardVO>(
         model: _entities[0],
         toOneRelations: (DashboardVO object) => [],
-        toManyRelations: (DashboardVO object) => {},
+        toManyRelations: (DashboardVO object) => {
+              obx_int.RelInfo<BookExpensesVO>.toOneBacklink(11, object.idx,
+                      (BookExpensesVO srcObject) => srcObject.dashboardVO):
+                  object.bookExpensesVOList
+            },
         getId: (DashboardVO object) => object.idx,
         setId: (DashboardVO object, int id) {
           object.idx = id;
         },
         objectToFB: (DashboardVO object, fb.Builder fbb) {
+          fbb.startTable(18);
+          fbb.addInt64(0, object.idx);
+          fbb.addInt64(12, object.year);
+          fbb.addInt64(13, object.bookId);
+          fbb.addFloat64(14, object.totalBalanceOfYear);
+          fbb.addFloat64(15, object.totalIncomeOfYear);
+          fbb.addFloat64(16, object.totalExpenseOfYear);
+          fbb.finish(fbb.endTable());
+          return object.idx;
+        },
+        objectFromFB: (obx.Store store, ByteData fbData) {
+          final buffer = fb.BufferContext(fbData);
+          final rootOffset = buffer.derefObject(0);
+          final idxParam =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0);
+          final bookIdParam =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 30, 0);
+          final yearParam =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 28, 0);
+          final totalBalanceOfYearParam =
+              const fb.Float64Reader().vTableGet(buffer, rootOffset, 32, 0);
+          final totalIncomeOfYearParam =
+              const fb.Float64Reader().vTableGet(buffer, rootOffset, 34, 0);
+          final totalExpenseOfYearParam =
+              const fb.Float64Reader().vTableGet(buffer, rootOffset, 36, 0);
+          final object = DashboardVO(
+              idx: idxParam,
+              bookId: bookIdParam,
+              year: yearParam,
+              totalBalanceOfYear: totalBalanceOfYearParam,
+              totalIncomeOfYear: totalIncomeOfYearParam,
+              totalExpenseOfYear: totalExpenseOfYearParam);
+          obx_int.InternalToManyAccess.setRelInfo<DashboardVO>(
+              object.bookExpensesVOList,
+              store,
+              obx_int.RelInfo<BookExpensesVO>.toOneBacklink(11, object.idx,
+                  (BookExpensesVO srcObject) => srcObject.dashboardVO));
+          return object;
+        }),
+    BookExpensesVO: obx_int.EntityDefinition<BookExpensesVO>(
+        model: _entities[1],
+        toOneRelations: (BookExpensesVO object) => [object.dashboardVO],
+        toManyRelations: (BookExpensesVO object) => {},
+        getId: (BookExpensesVO object) => object.idx,
+        setId: (BookExpensesVO object, int id) {
+          object.idx = id;
+        },
+        objectToFB: (BookExpensesVO object, fb.Builder fbb) {
           final monthNameOffset = fbb.writeString(object.monthName);
-          fbb.startTable(13);
+          fbb.startTable(15);
           fbb.addInt64(0, object.idx);
           fbb.addInt64(1, object.id);
-          fbb.addInt64(4, object.monthId);
-          fbb.addOffset(5, monthNameOffset);
-          fbb.addFloat64(6, object.passiveIncome);
-          fbb.addFloat64(7, object.extraIncome);
-          fbb.addFloat64(8, object.totalOutcome);
-          fbb.addBool(9, object.statusOutcome);
-          fbb.addFloat64(10, object.saving);
-          fbb.addFloat64(11, object.banking);
+          fbb.addInt64(2, object.monthId);
+          fbb.addOffset(3, monthNameOffset);
+          fbb.addFloat64(6, object.totalOutcome);
+          fbb.addBool(7, object.statusOutcome);
+          fbb.addInt64(10, object.dashboardVO.targetId);
+          fbb.addInt64(11, object.categoryId);
+          fbb.addInt64(12, object.categoryName);
+          fbb.addFloat64(13, object.diffOutcome);
+          fbb.finish(fbb.endTable());
+          return object.idx;
+        },
+        objectFromFB: (obx.Store store, ByteData fbData) {
+          final buffer = fb.BufferContext(fbData);
+          final rootOffset = buffer.derefObject(0);
+          final idxParam =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0);
+          final idParam =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 6, 0);
+          final categoryIdParam =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 26, 0);
+          final categoryNameParam =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 28, 0);
+          final monthIdParam =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 8, 0);
+          final monthNameParam = const fb.StringReader(asciiOptimization: true)
+              .vTableGet(buffer, rootOffset, 10, '');
+          final totalOutcomeParam =
+              const fb.Float64Reader().vTableGet(buffer, rootOffset, 16, 0);
+          final statusOutcomeParam =
+              const fb.BoolReader().vTableGet(buffer, rootOffset, 18, false);
+          final diffOutcomeParam =
+              const fb.Float64Reader().vTableGet(buffer, rootOffset, 30, 0);
+          final object = BookExpensesVO(
+              idx: idxParam,
+              id: idParam,
+              categoryId: categoryIdParam,
+              categoryName: categoryNameParam,
+              monthId: monthIdParam,
+              monthName: monthNameParam,
+              totalOutcome: totalOutcomeParam,
+              statusOutcome: statusOutcomeParam,
+              diffOutcome: diffOutcomeParam);
+          object.dashboardVO.targetId =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 24, 0);
+          object.dashboardVO.attach(store);
+          return object;
+        }),
+    CategoryVO: obx_int.EntityDefinition<CategoryVO>(
+        model: _entities[2],
+        toOneRelations: (CategoryVO object) => [],
+        toManyRelations: (CategoryVO object) => {},
+        getId: (CategoryVO object) => object.idx,
+        setId: (CategoryVO object, int id) {
+          object.idx = id;
+        },
+        objectToFB: (CategoryVO object, fb.Builder fbb) {
+          fbb.startTable(4);
+          fbb.addInt64(0, object.idx);
+          fbb.addInt64(1, object.id);
+          fbb.addInt64(2, object.categoryName);
+          fbb.finish(fbb.endTable());
+          return object.idx;
+        },
+        objectFromFB: (obx.Store store, ByteData fbData) {
+          final buffer = fb.BufferContext(fbData);
+          final rootOffset = buffer.derefObject(0);
+          final idxParam =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0);
+          final idParam =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 6, 0);
+          final categoryNameParam =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 8, 0);
+          final object = CategoryVO(
+              idx: idxParam, id: idParam, categoryName: categoryNameParam);
+
+          return object;
+        }),
+    DashboardTransactionVO: obx_int.EntityDefinition<DashboardTransactionVO>(
+        model: _entities[3],
+        toOneRelations: (DashboardTransactionVO object) => [object.dashboardVO],
+        toManyRelations: (DashboardTransactionVO object) => {},
+        getId: (DashboardTransactionVO object) => object.idx,
+        setId: (DashboardTransactionVO object, int id) {
+          object.idx = id;
+        },
+        objectToFB: (DashboardTransactionVO object, fb.Builder fbb) {
+          final monthNameOffset = fbb.writeString(object.monthName);
+          fbb.startTable(12);
+          fbb.addInt64(0, object.idx);
+          fbb.addInt64(1, object.id);
+          fbb.addInt64(2, object.monthId);
+          fbb.addOffset(3, monthNameOffset);
+          fbb.addFloat64(4, object.passiveIncome);
+          fbb.addFloat64(5, object.extraIncome);
+          fbb.addFloat64(6, object.totalOutcome);
+          fbb.addBool(7, object.statusOutcome);
+          fbb.addFloat64(8, object.saving);
+          fbb.addFloat64(9, object.banking);
+          fbb.addInt64(10, object.dashboardVO.targetId);
           fbb.finish(fbb.endTable());
           return object.idx;
         },
@@ -161,22 +604,22 @@ obx_int.ModelDefinition getObjectBoxModel() {
           final idParam =
               const fb.Int64Reader().vTableGet(buffer, rootOffset, 6, 0);
           final monthIdParam =
-              const fb.Int64Reader().vTableGet(buffer, rootOffset, 12, 0);
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 8, 0);
           final monthNameParam = const fb.StringReader(asciiOptimization: true)
-              .vTableGet(buffer, rootOffset, 14, '');
+              .vTableGet(buffer, rootOffset, 10, '');
           final passiveIncomeParam =
-              const fb.Float64Reader().vTableGet(buffer, rootOffset, 16, 0);
+              const fb.Float64Reader().vTableGet(buffer, rootOffset, 12, 0);
           final extraIncomeParam =
-              const fb.Float64Reader().vTableGet(buffer, rootOffset, 18, 0);
+              const fb.Float64Reader().vTableGet(buffer, rootOffset, 14, 0);
           final totalOutcomeParam =
-              const fb.Float64Reader().vTableGet(buffer, rootOffset, 20, 0);
+              const fb.Float64Reader().vTableGet(buffer, rootOffset, 16, 0);
           final statusOutcomeParam =
-              const fb.BoolReader().vTableGet(buffer, rootOffset, 22, false);
+              const fb.BoolReader().vTableGet(buffer, rootOffset, 18, false);
           final savingParam =
-              const fb.Float64Reader().vTableGet(buffer, rootOffset, 24, 0);
+              const fb.Float64Reader().vTableGet(buffer, rootOffset, 20, 0);
           final bankingParam =
-              const fb.Float64Reader().vTableGet(buffer, rootOffset, 26, 0);
-          final object = DashboardVO(
+              const fb.Float64Reader().vTableGet(buffer, rootOffset, 22, 0);
+          final object = DashboardTransactionVO(
               idx: idxParam,
               id: idParam,
               monthId: monthIdParam,
@@ -187,6 +630,148 @@ obx_int.ModelDefinition getObjectBoxModel() {
               statusOutcome: statusOutcomeParam,
               saving: savingParam,
               banking: bankingParam);
+          object.dashboardVO.targetId =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 24, 0);
+          object.dashboardVO.attach(store);
+          return object;
+        }),
+    ExpensesItemVO: obx_int.EntityDefinition<ExpensesItemVO>(
+        model: _entities[4],
+        toOneRelations: (ExpensesItemVO object) => [object.bookExpensesVO],
+        toManyRelations: (ExpensesItemVO object) => {},
+        getId: (ExpensesItemVO object) => object.idx,
+        setId: (ExpensesItemVO object, int id) {
+          object.idx = id;
+        },
+        objectToFB: (ExpensesItemVO object, fb.Builder fbb) {
+          final itemNameOffset = fbb.writeString(object.itemName);
+          final categoryNameOffset = fbb.writeString(object.categoryName);
+          final monthNameOffset = fbb.writeString(object.monthName);
+          fbb.startTable(18);
+          fbb.addInt64(0, object.idx);
+          fbb.addInt64(1, object.id);
+          fbb.addOffset(2, itemNameOffset);
+          fbb.addInt64(3, object.qty);
+          fbb.addInt64(4, object.price);
+          fbb.addInt64(5, object.categoryId);
+          fbb.addOffset(6, categoryNameOffset);
+          fbb.addInt64(7, object.monthId);
+          fbb.addOffset(8, monthNameOffset);
+          fbb.addInt64(12, object.bookExpensesVO.targetId);
+          fbb.addInt64(13, object.dateOutcome.millisecondsSinceEpoch);
+          fbb.addInt64(14, object.amount);
+          fbb.addBool(15, object.isDone);
+          fbb.addBool(16, object.isDebt);
+          fbb.finish(fbb.endTable());
+          return object.idx;
+        },
+        objectFromFB: (obx.Store store, ByteData fbData) {
+          final buffer = fb.BufferContext(fbData);
+          final rootOffset = buffer.derefObject(0);
+          final idxParam =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0);
+          final idParam =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 6, 0);
+          final itemNameParam = const fb.StringReader(asciiOptimization: true)
+              .vTableGet(buffer, rootOffset, 8, '');
+          final qtyParam =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 10, 0);
+          final priceParam =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 12, 0);
+          final categoryIdParam =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 14, 0);
+          final categoryNameParam =
+              const fb.StringReader(asciiOptimization: true)
+                  .vTableGet(buffer, rootOffset, 16, '');
+          final monthIdParam =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 18, 0);
+          final monthNameParam = const fb.StringReader(asciiOptimization: true)
+              .vTableGet(buffer, rootOffset, 20, '');
+          final amountParam =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 32, 0);
+          final isDoneParam =
+              const fb.BoolReader().vTableGet(buffer, rootOffset, 34, false);
+          final isDebtParam =
+              const fb.BoolReader().vTableGet(buffer, rootOffset, 36, false);
+          final dateOutcomeParam = DateTime.fromMillisecondsSinceEpoch(
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 30, 0));
+          final object = ExpensesItemVO(
+              idx: idxParam,
+              id: idParam,
+              itemName: itemNameParam,
+              qty: qtyParam,
+              price: priceParam,
+              categoryId: categoryIdParam,
+              categoryName: categoryNameParam,
+              monthId: monthIdParam,
+              monthName: monthNameParam,
+              amount: amountParam,
+              isDone: isDoneParam,
+              isDebt: isDebtParam,
+              dateOutcome: dateOutcomeParam);
+          object.bookExpensesVO.targetId =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 28, 0);
+          object.bookExpensesVO.attach(store);
+          return object;
+        }),
+    ItemVO: obx_int.EntityDefinition<ItemVO>(
+        model: _entities[5],
+        toOneRelations: (ItemVO object) => [],
+        toManyRelations: (ItemVO object) => {},
+        getId: (ItemVO object) => object.idx,
+        setId: (ItemVO object, int id) {
+          object.idx = id;
+        },
+        objectToFB: (ItemVO object, fb.Builder fbb) {
+          final itemNameOffset = fbb.writeString(object.itemName);
+          fbb.startTable(11);
+          fbb.addInt64(0, object.idx);
+          fbb.addInt64(1, object.id);
+          fbb.addOffset(2, itemNameOffset);
+          fbb.addInt64(3, object.price);
+          fbb.addBool(4, object.isPrimary);
+          fbb.addBool(5, object.isWeek1);
+          fbb.addBool(6, object.isWeek2);
+          fbb.addBool(7, object.isWeek3);
+          fbb.addBool(8, object.isWeek4);
+          fbb.addBool(9, object.isWeek5);
+          fbb.finish(fbb.endTable());
+          return object.idx;
+        },
+        objectFromFB: (obx.Store store, ByteData fbData) {
+          final buffer = fb.BufferContext(fbData);
+          final rootOffset = buffer.derefObject(0);
+          final idxParam =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0);
+          final idParam =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 6, 0);
+          final itemNameParam = const fb.StringReader(asciiOptimization: true)
+              .vTableGet(buffer, rootOffset, 8, '');
+          final priceParam =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 10, 0);
+          final isPrimaryParam =
+              const fb.BoolReader().vTableGet(buffer, rootOffset, 12, false);
+          final isWeek1Param =
+              const fb.BoolReader().vTableGetNullable(buffer, rootOffset, 14);
+          final isWeek2Param =
+              const fb.BoolReader().vTableGetNullable(buffer, rootOffset, 16);
+          final isWeek3Param =
+              const fb.BoolReader().vTableGetNullable(buffer, rootOffset, 18);
+          final isWeek4Param =
+              const fb.BoolReader().vTableGetNullable(buffer, rootOffset, 20);
+          final isWeek5Param =
+              const fb.BoolReader().vTableGetNullable(buffer, rootOffset, 22);
+          final object = ItemVO(
+              idx: idxParam,
+              id: idParam,
+              itemName: itemNameParam,
+              price: priceParam,
+              isPrimary: isPrimaryParam,
+              isWeek1: isWeek1Param,
+              isWeek2: isWeek2Param,
+              isWeek3: isWeek3Param,
+              isWeek4: isWeek4Param,
+              isWeek5: isWeek5Param);
 
           return object;
         })
@@ -201,39 +786,238 @@ class DashboardVO_ {
   static final idx =
       obx.QueryIntegerProperty<DashboardVO>(_entities[0].properties[0]);
 
-  /// see [DashboardVO.id]
-  static final id =
+  /// see [DashboardVO.year]
+  static final year =
       obx.QueryIntegerProperty<DashboardVO>(_entities[0].properties[1]);
 
-  /// see [DashboardVO.monthId]
-  static final monthId =
+  /// see [DashboardVO.bookId]
+  static final bookId =
       obx.QueryIntegerProperty<DashboardVO>(_entities[0].properties[2]);
 
-  /// see [DashboardVO.monthName]
-  static final monthName =
-      obx.QueryStringProperty<DashboardVO>(_entities[0].properties[3]);
+  /// see [DashboardVO.totalBalanceOfYear]
+  static final totalBalanceOfYear =
+      obx.QueryDoubleProperty<DashboardVO>(_entities[0].properties[3]);
 
-  /// see [DashboardVO.passiveIncome]
-  static final passiveIncome =
+  /// see [DashboardVO.totalIncomeOfYear]
+  static final totalIncomeOfYear =
       obx.QueryDoubleProperty<DashboardVO>(_entities[0].properties[4]);
 
-  /// see [DashboardVO.extraIncome]
-  static final extraIncome =
+  /// see [DashboardVO.totalExpenseOfYear]
+  static final totalExpenseOfYear =
       obx.QueryDoubleProperty<DashboardVO>(_entities[0].properties[5]);
 
-  /// see [DashboardVO.totalOutcome]
+  /// see [DashboardVO.bookExpensesVOList]
+  static final bookExpensesVOList =
+      obx.QueryBacklinkToMany<BookExpensesVO, DashboardVO>(
+          BookExpensesVO_.dashboardVO);
+}
+
+/// [BookExpensesVO] entity fields to define ObjectBox queries.
+class BookExpensesVO_ {
+  /// see [BookExpensesVO.idx]
+  static final idx =
+      obx.QueryIntegerProperty<BookExpensesVO>(_entities[1].properties[0]);
+
+  /// see [BookExpensesVO.id]
+  static final id =
+      obx.QueryIntegerProperty<BookExpensesVO>(_entities[1].properties[1]);
+
+  /// see [BookExpensesVO.monthId]
+  static final monthId =
+      obx.QueryIntegerProperty<BookExpensesVO>(_entities[1].properties[2]);
+
+  /// see [BookExpensesVO.monthName]
+  static final monthName =
+      obx.QueryStringProperty<BookExpensesVO>(_entities[1].properties[3]);
+
+  /// see [BookExpensesVO.totalOutcome]
   static final totalOutcome =
-      obx.QueryDoubleProperty<DashboardVO>(_entities[0].properties[6]);
+      obx.QueryDoubleProperty<BookExpensesVO>(_entities[1].properties[4]);
 
-  /// see [DashboardVO.statusOutcome]
+  /// see [BookExpensesVO.statusOutcome]
   static final statusOutcome =
-      obx.QueryBooleanProperty<DashboardVO>(_entities[0].properties[7]);
+      obx.QueryBooleanProperty<BookExpensesVO>(_entities[1].properties[5]);
 
-  /// see [DashboardVO.saving]
-  static final saving =
-      obx.QueryDoubleProperty<DashboardVO>(_entities[0].properties[8]);
+  /// see [BookExpensesVO.dashboardVO]
+  static final dashboardVO =
+      obx.QueryRelationToOne<BookExpensesVO, DashboardVO>(
+          _entities[1].properties[6]);
 
-  /// see [DashboardVO.banking]
-  static final banking =
-      obx.QueryDoubleProperty<DashboardVO>(_entities[0].properties[9]);
+  /// see [BookExpensesVO.categoryId]
+  static final categoryId =
+      obx.QueryIntegerProperty<BookExpensesVO>(_entities[1].properties[7]);
+
+  /// see [BookExpensesVO.categoryName]
+  static final categoryName =
+      obx.QueryIntegerProperty<BookExpensesVO>(_entities[1].properties[8]);
+
+  /// see [BookExpensesVO.diffOutcome]
+  static final diffOutcome =
+      obx.QueryDoubleProperty<BookExpensesVO>(_entities[1].properties[9]);
+}
+
+/// [CategoryVO] entity fields to define ObjectBox queries.
+class CategoryVO_ {
+  /// see [CategoryVO.idx]
+  static final idx =
+      obx.QueryIntegerProperty<CategoryVO>(_entities[2].properties[0]);
+
+  /// see [CategoryVO.id]
+  static final id =
+      obx.QueryIntegerProperty<CategoryVO>(_entities[2].properties[1]);
+
+  /// see [CategoryVO.categoryName]
+  static final categoryName =
+      obx.QueryIntegerProperty<CategoryVO>(_entities[2].properties[2]);
+}
+
+/// [DashboardTransactionVO] entity fields to define ObjectBox queries.
+class DashboardTransactionVO_ {
+  /// see [DashboardTransactionVO.idx]
+  static final idx = obx.QueryIntegerProperty<DashboardTransactionVO>(
+      _entities[3].properties[0]);
+
+  /// see [DashboardTransactionVO.id]
+  static final id = obx.QueryIntegerProperty<DashboardTransactionVO>(
+      _entities[3].properties[1]);
+
+  /// see [DashboardTransactionVO.monthId]
+  static final monthId = obx.QueryIntegerProperty<DashboardTransactionVO>(
+      _entities[3].properties[2]);
+
+  /// see [DashboardTransactionVO.monthName]
+  static final monthName = obx.QueryStringProperty<DashboardTransactionVO>(
+      _entities[3].properties[3]);
+
+  /// see [DashboardTransactionVO.passiveIncome]
+  static final passiveIncome = obx.QueryDoubleProperty<DashboardTransactionVO>(
+      _entities[3].properties[4]);
+
+  /// see [DashboardTransactionVO.extraIncome]
+  static final extraIncome = obx.QueryDoubleProperty<DashboardTransactionVO>(
+      _entities[3].properties[5]);
+
+  /// see [DashboardTransactionVO.totalOutcome]
+  static final totalOutcome = obx.QueryDoubleProperty<DashboardTransactionVO>(
+      _entities[3].properties[6]);
+
+  /// see [DashboardTransactionVO.statusOutcome]
+  static final statusOutcome = obx.QueryBooleanProperty<DashboardTransactionVO>(
+      _entities[3].properties[7]);
+
+  /// see [DashboardTransactionVO.saving]
+  static final saving = obx.QueryDoubleProperty<DashboardTransactionVO>(
+      _entities[3].properties[8]);
+
+  /// see [DashboardTransactionVO.banking]
+  static final banking = obx.QueryDoubleProperty<DashboardTransactionVO>(
+      _entities[3].properties[9]);
+
+  /// see [DashboardTransactionVO.dashboardVO]
+  static final dashboardVO =
+      obx.QueryRelationToOne<DashboardTransactionVO, DashboardVO>(
+          _entities[3].properties[10]);
+}
+
+/// [ExpensesItemVO] entity fields to define ObjectBox queries.
+class ExpensesItemVO_ {
+  /// see [ExpensesItemVO.idx]
+  static final idx =
+      obx.QueryIntegerProperty<ExpensesItemVO>(_entities[4].properties[0]);
+
+  /// see [ExpensesItemVO.id]
+  static final id =
+      obx.QueryIntegerProperty<ExpensesItemVO>(_entities[4].properties[1]);
+
+  /// see [ExpensesItemVO.itemName]
+  static final itemName =
+      obx.QueryStringProperty<ExpensesItemVO>(_entities[4].properties[2]);
+
+  /// see [ExpensesItemVO.qty]
+  static final qty =
+      obx.QueryIntegerProperty<ExpensesItemVO>(_entities[4].properties[3]);
+
+  /// see [ExpensesItemVO.price]
+  static final price =
+      obx.QueryIntegerProperty<ExpensesItemVO>(_entities[4].properties[4]);
+
+  /// see [ExpensesItemVO.categoryId]
+  static final categoryId =
+      obx.QueryIntegerProperty<ExpensesItemVO>(_entities[4].properties[5]);
+
+  /// see [ExpensesItemVO.categoryName]
+  static final categoryName =
+      obx.QueryStringProperty<ExpensesItemVO>(_entities[4].properties[6]);
+
+  /// see [ExpensesItemVO.monthId]
+  static final monthId =
+      obx.QueryIntegerProperty<ExpensesItemVO>(_entities[4].properties[7]);
+
+  /// see [ExpensesItemVO.monthName]
+  static final monthName =
+      obx.QueryStringProperty<ExpensesItemVO>(_entities[4].properties[8]);
+
+  /// see [ExpensesItemVO.bookExpensesVO]
+  static final bookExpensesVO =
+      obx.QueryRelationToOne<ExpensesItemVO, ExpensesItemVO>(
+          _entities[4].properties[9]);
+
+  /// see [ExpensesItemVO.dateOutcome]
+  static final dateOutcome =
+      obx.QueryDateProperty<ExpensesItemVO>(_entities[4].properties[10]);
+
+  /// see [ExpensesItemVO.amount]
+  static final amount =
+      obx.QueryIntegerProperty<ExpensesItemVO>(_entities[4].properties[11]);
+
+  /// see [ExpensesItemVO.isDone]
+  static final isDone =
+      obx.QueryBooleanProperty<ExpensesItemVO>(_entities[4].properties[12]);
+
+  /// see [ExpensesItemVO.isDebt]
+  static final isDebt =
+      obx.QueryBooleanProperty<ExpensesItemVO>(_entities[4].properties[13]);
+}
+
+/// [ItemVO] entity fields to define ObjectBox queries.
+class ItemVO_ {
+  /// see [ItemVO.idx]
+  static final idx =
+      obx.QueryIntegerProperty<ItemVO>(_entities[5].properties[0]);
+
+  /// see [ItemVO.id]
+  static final id =
+      obx.QueryIntegerProperty<ItemVO>(_entities[5].properties[1]);
+
+  /// see [ItemVO.itemName]
+  static final itemName =
+      obx.QueryStringProperty<ItemVO>(_entities[5].properties[2]);
+
+  /// see [ItemVO.price]
+  static final price =
+      obx.QueryIntegerProperty<ItemVO>(_entities[5].properties[3]);
+
+  /// see [ItemVO.isPrimary]
+  static final isPrimary =
+      obx.QueryBooleanProperty<ItemVO>(_entities[5].properties[4]);
+
+  /// see [ItemVO.isWeek1]
+  static final isWeek1 =
+      obx.QueryBooleanProperty<ItemVO>(_entities[5].properties[5]);
+
+  /// see [ItemVO.isWeek2]
+  static final isWeek2 =
+      obx.QueryBooleanProperty<ItemVO>(_entities[5].properties[6]);
+
+  /// see [ItemVO.isWeek3]
+  static final isWeek3 =
+      obx.QueryBooleanProperty<ItemVO>(_entities[5].properties[7]);
+
+  /// see [ItemVO.isWeek4]
+  static final isWeek4 =
+      obx.QueryBooleanProperty<ItemVO>(_entities[5].properties[8]);
+
+  /// see [ItemVO.isWeek5]
+  static final isWeek5 =
+      obx.QueryBooleanProperty<ItemVO>(_entities[5].properties[9]);
 }

@@ -1,7 +1,6 @@
 import 'dart:math';
 
-import 'package:book_expenses/models/dashboard_vo.dart';
-import 'package:book_expenses/objectbox.g.dart';
+import 'package:book_expenses/models/dashboard_transaction_vo.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -14,28 +13,27 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
-  bool _isHide = false; // To toggle password visibility
-  String _password = 'MySecretPassword'; // The actual password
+  bool _isHide = false;
 
   void _toggleVisibility() {
     setState(() {
-      _isHide = !_isHide; // Toggle password visibility
+      _isHide = !_isHide;
     });
   }
 
-  final List<DashboardVO> dummyData = [
-    DashboardVO(id: 1, monthId: 1, monthName: 'Januari', passiveIncome: 999999, extraIncome: 0, totalOutcome: 999999, statusOutcome: true, saving: 999999, banking: 999999),
-    DashboardVO(id: 1, monthId: 2, monthName: 'Februari', passiveIncome: 999999, extraIncome: 999999, totalOutcome: 999999, statusOutcome: true, saving: 999999, banking: 999999),
-    DashboardVO(id: 1, monthId: 3, monthName: 'Maret', passiveIncome: 999999, extraIncome: 999999, totalOutcome: 999999, statusOutcome: true, saving: 999999, banking: 999999),
-    DashboardVO(id: 1, monthId: 4, monthName: 'April', passiveIncome: 999999, extraIncome: 0, totalOutcome: 999999, statusOutcome: true, saving: 999999, banking: 999999),
-    DashboardVO(id: 1, monthId: 5, monthName: 'Mei', passiveIncome: 999999, extraIncome: 999999, totalOutcome: 999999, statusOutcome: true, saving: 999999, banking: 999999),
-    DashboardVO(id: 1, monthId: 6, monthName: 'Juni', passiveIncome: 999999, extraIncome: 999999, totalOutcome: 999999, statusOutcome: true, saving: 999999, banking: 999999),
-    DashboardVO(id: 1, monthId: 7, monthName: 'Juli', passiveIncome: 999999, extraIncome: 999999, totalOutcome: 999999, statusOutcome: true, saving: 999999, banking: 999999),
-    DashboardVO(id: 1, monthId: 8, monthName: 'Agustus', passiveIncome: 999999, extraIncome: 999999, totalOutcome: 999999, statusOutcome: true, saving: 999999, banking: 999999),
-    DashboardVO(id: 1, monthId: 9, monthName: 'September', passiveIncome: 999999, extraIncome: 0, totalOutcome: 999999, statusOutcome: true, saving: 999999, banking: 999999),
-    DashboardVO(id: 1, monthId: 10, monthName: 'Oktober', passiveIncome: 999999, extraIncome: 999999, totalOutcome: 999999, statusOutcome: true, saving: 999999, banking: 999999),
-    DashboardVO(id: 1, monthId: 11, monthName: 'November', passiveIncome: 999999, extraIncome: 999999, totalOutcome: 999999, statusOutcome: true, saving: 999999, banking: 999999),
-    DashboardVO(id: 1, monthId: 12, monthName: 'Desember', passiveIncome: 999999, extraIncome: 999999, totalOutcome: 999999, statusOutcome: true, saving: 999999, banking: 999999)
+  final List<DashboardTransactionVO> dummyData = [
+    DashboardTransactionVO(id: 1, monthId: 1, monthName: 'Januari', passiveIncome: 999999, extraIncome: 0, totalOutcome: 999999, statusOutcome: true, saving: 999999, banking: 999999),
+    DashboardTransactionVO(id: 1, monthId: 2, monthName: 'Februari', passiveIncome: 999999, extraIncome: 999999, totalOutcome: 999999, statusOutcome: true, saving: 999999, banking: 999999),
+    DashboardTransactionVO(id: 1, monthId: 3, monthName: 'Maret', passiveIncome: 999999, extraIncome: 999999, totalOutcome: 999999, statusOutcome: true, saving: 999999, banking: 999999),
+    DashboardTransactionVO(id: 1, monthId: 4, monthName: 'April', passiveIncome: 999999, extraIncome: 0, totalOutcome: 999999, statusOutcome: true, saving: 999999, banking: 999999),
+    DashboardTransactionVO(id: 1, monthId: 5, monthName: 'Mei', passiveIncome: 999999, extraIncome: 999999, totalOutcome: 999999, statusOutcome: true, saving: 999999, banking: 999999),
+    DashboardTransactionVO(id: 1, monthId: 6, monthName: 'Juni', passiveIncome: 999999, extraIncome: 999999, totalOutcome: 999999, statusOutcome: true, saving: 999999, banking: 999999),
+    DashboardTransactionVO(id: 1, monthId: 7, monthName: 'Juli', passiveIncome: 999999, extraIncome: 999999, totalOutcome: 999999, statusOutcome: true, saving: 999999, banking: 999999),
+    DashboardTransactionVO(id: 1, monthId: 8, monthName: 'Agustus', passiveIncome: 999999, extraIncome: 999999, totalOutcome: 999999, statusOutcome: true, saving: 999999, banking: 999999),
+    DashboardTransactionVO(id: 1, monthId: 9, monthName: 'September', passiveIncome: 999999, extraIncome: 0, totalOutcome: 999999, statusOutcome: true, saving: 999999, banking: 999999),
+    DashboardTransactionVO(id: 1, monthId: 10, monthName: 'Oktober', passiveIncome: 999999, extraIncome: 999999, totalOutcome: 999999, statusOutcome: true, saving: 999999, banking: 999999),
+    DashboardTransactionVO(id: 1, monthId: 11, monthName: 'November', passiveIncome: 999999, extraIncome: 999999, totalOutcome: 999999, statusOutcome: true, saving: 999999, banking: 999999),
+    DashboardTransactionVO(id: 1, monthId: 12, monthName: 'Desember', passiveIncome: 999999, extraIncome: 999999, totalOutcome: 999999, statusOutcome: true, saving: 999999, banking: 999999)
   ];
 
   @override
@@ -136,9 +134,9 @@ class _MainScreenState extends State<MainScreen> {
                   const SizedBox(
                     height: 12,
                   ),
-                  Text(
+                  const Text(
                     'Rp 999.999.999',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 40,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
@@ -294,13 +292,13 @@ class _MainScreenState extends State<MainScreen> {
               child: ListView.builder(
                 itemCount: dummyData.length,
                 itemBuilder: (context, int i) {
-                  DashboardVO dashboardVO = dummyData[i];
+                  DashboardTransactionVO dashboardTransactionVO = dummyData[i];
 
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 16.0),
                     child: Container(
                       decoration: BoxDecoration(
-                        color: dashboardVO.statusOutcome ? Colors.white : Colors.red,
+                        color: dashboardTransactionVO.statusOutcome ? Colors.white : Colors.red,
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Padding(
@@ -309,7 +307,7 @@ class _MainScreenState extends State<MainScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              "${dashboardVO.monthName}",
+                              "${dashboardTransactionVO.monthName}",
                               style: TextStyle(
                                 fontSize: 14,
                                 color:
@@ -341,7 +339,7 @@ class _MainScreenState extends State<MainScreen> {
                                       width: 8,
                                     ),
                                     Text(
-                                      'Rp ${NumberFormat('#,##0', 'id_ID').format(dashboardVO.totalOutcome)}',
+                                      'Rp ${NumberFormat('#,##0', 'id_ID').format(dashboardTransactionVO.totalOutcome)}',
                                       style: TextStyle(
                                         fontSize: 14,
                                         color:
@@ -372,7 +370,7 @@ class _MainScreenState extends State<MainScreen> {
                                       width: 8,
                                     ),
                                     Text(
-                                      'Rp ${NumberFormat('#,##0', 'id_ID').format(dashboardVO.banking)}',
+                                      'Rp ${NumberFormat('#,##0', 'id_ID').format(dashboardTransactionVO.banking)}',
                                       style: TextStyle(
                                         fontSize: 14,
                                         color:
@@ -382,7 +380,7 @@ class _MainScreenState extends State<MainScreen> {
                                     ),
                                   ],
                                 ),
-                                dashboardVO.extraIncome > 0 ?
+                                dashboardTransactionVO.extraIncome > 0 ?
                                   Row(
                                     children: [
                                       Container(
@@ -404,7 +402,7 @@ class _MainScreenState extends State<MainScreen> {
                                         width: 8,
                                       ),
                                       Text(
-                                        'Rp ${NumberFormat('#,##0', 'id_ID').format(dashboardVO.extraIncome)}',
+                                        'Rp ${NumberFormat('#,##0', 'id_ID').format(dashboardTransactionVO.extraIncome)}',
                                         style: TextStyle(
                                           fontSize: 14,
                                           color:
