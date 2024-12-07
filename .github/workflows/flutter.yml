@@ -35,7 +35,14 @@ jobs:
 
       # Install dependencies
       - name: Install dependencies
-        run: flutter pub get
+        run: |
+          sudo apt-get update
+          sudo apt-get install curl unzip xz-utils
+          curl -LO https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.7.0-stable.tar.xz
+          tar xf flutter_linux_3.7.0-stable.tar.xz
+          sudo mv flutter /opt/flutter
+          export PATH="$PATH:/opt/flutter/bin"
+          flutter doctor
 
       # Run tests
       - name: Run tests
