@@ -11,20 +11,32 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
+      # Checkout the code
       - name: Checkout code
         uses: actions/checkout@v3
 
+      # Set up Flutter
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
           flutter-version: 'stable'
 
+      # Ensure Flutter is on stable channel and upgrade
+      - name: Ensure Flutter is on stable channel
+        run: |
+          flutter channel stable
+          flutter upgrade
+
+      # Install dependencies
       - name: Install dependencies
         run: flutter pub get
 
+      # Run tests
       - name: Run tests
         run: flutter test
 
+      # Build APK
       - name: Build APK
         run: flutter build apk --release
