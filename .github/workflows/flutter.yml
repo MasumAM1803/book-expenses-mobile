@@ -17,17 +17,21 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v3
 
-      # Set up Flutter
+      # Set up Flutter (ensure Flutter is installed correctly)
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
           flutter-version: 'stable'
 
-      # Ensure Flutter is on stable channel and upgrade
-      - name: Ensure Flutter is on stable channel
+      # Ensure Flutter is on stable channel and upgrade it
+      - name: Ensure Flutter is on stable channel and upgrade
         run: |
           flutter channel stable
           flutter upgrade
+
+      # Show Flutter version for debugging purposes
+      - name: Show Flutter version
+        run: flutter --version
 
       # Install dependencies
       - name: Install dependencies
