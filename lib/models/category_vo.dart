@@ -12,7 +12,7 @@ class CategoryVO {
   @JsonKey(name: 'id')
   int id;
   @JsonKey(name: 'categoryName')
-  int categoryName;
+  String categoryName;
 
   CategoryVO({
     this.idx = 0,

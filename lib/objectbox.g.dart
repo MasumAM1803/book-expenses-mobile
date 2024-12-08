@@ -149,7 +149,7 @@ final _entities = <obx_int.ModelEntity>[
         obx_int.ModelProperty(
             id: const obx_int.IdUid(3, 5290479295906681054),
             name: 'categoryName',
-            type: 6,
+            type: 9,
             flags: 0)
       ],
       relations: <obx_int.ModelRelation>[],
@@ -550,10 +550,11 @@ obx_int.ModelDefinition getObjectBoxModel() {
           object.idx = id;
         },
         objectToFB: (CategoryVO object, fb.Builder fbb) {
+          final categoryNameOffset = fbb.writeString(object.categoryName);
           fbb.startTable(4);
           fbb.addInt64(0, object.idx);
           fbb.addInt64(1, object.id);
-          fbb.addInt64(2, object.categoryName);
+          fbb.addOffset(2, categoryNameOffset);
           fbb.finish(fbb.endTable());
           return object.idx;
         },
@@ -565,7 +566,8 @@ obx_int.ModelDefinition getObjectBoxModel() {
           final idParam =
               const fb.Int64Reader().vTableGet(buffer, rootOffset, 6, 0);
           final categoryNameParam =
-              const fb.Int64Reader().vTableGet(buffer, rootOffset, 8, 0);
+              const fb.StringReader(asciiOptimization: true)
+                  .vTableGet(buffer, rootOffset, 8, '');
           final object = CategoryVO(
               idx: idxParam, id: idParam, categoryName: categoryNameParam);
 
@@ -868,7 +870,7 @@ class CategoryVO_ {
 
   /// see [CategoryVO.categoryName]
   static final categoryName =
-      obx.QueryIntegerProperty<CategoryVO>(_entities[2].properties[2]);
+      obx.QueryStringProperty<CategoryVO>(_entities[2].properties[2]);
 }
 
 /// [DashboardTransactionVO] entity fields to define ObjectBox queries.

@@ -9,7 +9,7 @@ part of 'category_vo.dart';
 CategoryVO _$CategoryVOFromJson(Map<String, dynamic> json) => CategoryVO(
       idx: (json['idx'] as num?)?.toInt() ?? 0,
       id: (json['id'] as num).toInt(),
-      categoryName: (json['categoryName'] as num).toInt(),
+      categoryName: json['categoryName'] as String,
     );
 
 Map<String, dynamic> _$CategoryVOToJson(CategoryVO instance) =>
