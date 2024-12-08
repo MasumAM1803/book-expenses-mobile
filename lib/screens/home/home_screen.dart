@@ -20,7 +20,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[300],
+      backgroundColor: Color(0xEAEEEEFA),
       // appBar: AppBar(),
       // bottomNavBar
       bottomNavigationBar: ClipRRect(
@@ -60,7 +60,8 @@ class _HomeScreenState extends State<HomeScreen> {
       floatingActionButton: FloatingActionButton(
         shape: const CircleBorder(),
         onPressed: () async {
-          var newExpense = await Navigator.push(
+          //var newExpense = await Navigator.push(
+          await Navigator.push(
             context,
             MaterialPageRoute(
               builder: (context) {
@@ -68,6 +69,11 @@ class _HomeScreenState extends State<HomeScreen> {
               }
             ),
           );
+          /*if (newExpense != null) {
+            setState(() {
+              state.expenses.insert(0, newExpense);
+            });
+          }*/
         },
         child: Container(
           width: 60,
